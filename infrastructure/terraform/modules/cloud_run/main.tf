@@ -46,14 +46,6 @@ resource "google_cloud_run_v2_service" "api" {
         value = var.environment
       }
       env {
-        name  = "GCP_PROJECT_ID"
-        value = var.project_id
-      }
-      env {
-        name  = "GCP_REGION"
-        value = var.region
-      }
-      env {
         name  = "DATABASE_URL"
         value = var.database_url
       }
@@ -86,16 +78,16 @@ resource "google_cloud_run_v2_service" "api" {
         value = "https://super-serval-8792.clerk.accounts.dev"
       }
       env {
-        name  = "GEMINI_FLASH_MODEL"
-        value = "gemini-2.5-flash"
+        name  = "OPENAI_FAST_MODEL"
+        value = "gpt-4o-mini"
       }
       env {
-        name  = "GEMINI_PRO_MODEL"
-        value = "gemini-2.5-pro"
+        name  = "OPENAI_PRO_MODEL"
+        value = "gpt-4o"
       }
       env {
         name  = "EMBEDDING_MODEL"
-        value = "text-embedding-004"
+        value = "text-embedding-3-small"
       }
       env {
         name  = "PINECONE_INDEX_NAME"
@@ -107,6 +99,15 @@ resource "google_cloud_run_v2_service" "api" {
       }
 
       # Secrets mounted from Secret Manager
+      env {
+        name = "OPENAI_API_KEY"
+        value_source {
+          secret_key_ref {
+            secret  = var.secret_names["openai_api_key"]
+            version = "latest"
+          }
+        }
+      }
       env {
         name = "GITHUB_APP_PRIVATE_KEY"
         value_source {
@@ -209,14 +210,6 @@ resource "google_cloud_run_v2_service" "worker" {
         value = var.environment
       }
       env {
-        name  = "GCP_PROJECT_ID"
-        value = var.project_id
-      }
-      env {
-        name  = "GCP_REGION"
-        value = var.region
-      }
-      env {
         name  = "DATABASE_URL"
         value = var.database_url
       }
@@ -249,16 +242,16 @@ resource "google_cloud_run_v2_service" "worker" {
         value = "https://super-serval-8792.clerk.accounts.dev"
       }
       env {
-        name  = "GEMINI_FLASH_MODEL"
-        value = "gemini-2.5-flash"
+        name  = "OPENAI_FAST_MODEL"
+        value = "gpt-4o-mini"
       }
       env {
-        name  = "GEMINI_PRO_MODEL"
-        value = "gemini-2.5-pro"
+        name  = "OPENAI_PRO_MODEL"
+        value = "gpt-4o"
       }
       env {
         name  = "EMBEDDING_MODEL"
-        value = "text-embedding-004"
+        value = "text-embedding-3-small"
       }
       env {
         name  = "PINECONE_INDEX_NAME"
@@ -283,6 +276,15 @@ resource "google_cloud_run_v2_service" "worker" {
         value_source {
           secret_key_ref {
             secret  = var.secret_names["pinecone_api_key"]
+            version = "latest"
+          }
+        }
+      }
+      env {
+        name = "OPENAI_API_KEY"
+        value_source {
+          secret_key_ref {
+            secret  = var.secret_names["openai_api_key"]
             version = "latest"
           }
         }

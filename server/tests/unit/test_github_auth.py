@@ -33,7 +33,7 @@ def test_generate_app_jwt() -> None:
         clerk_secret_key="sk_test",
         clerk_webhook_secret="whsec_test",
         clerk_jwks_url="https://test.clerk.dev",
-        gcp_project_id="test-project",
+        openai_api_key="sk-test",
     )
 
     token = generate_app_jwt(settings)

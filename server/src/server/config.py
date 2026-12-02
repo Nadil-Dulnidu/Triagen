@@ -57,13 +57,12 @@ class Settings(BaseSettings):
     github_app_client_id: str = ""
     github_app_client_secret: str = ""
 
-    # ── GCP Vertex AI & Agent Platform (ADK) ────────────────────────────
-    gcp_project_id: str = ""
-    gcp_region: str = "us-central1"
-    google_application_credentials: str | None = None
-    gemini_flash_model: str = "gemini-2.5-flash"
-    gemini_pro_model: str = "gemini-2.5-pro"
-    embedding_model: str = "text-embedding-004"
+    # ── OpenAI LLM & Embeddings ──────────────────────────────────────────
+    openai_api_key: str = ""
+    openai_base_url: str | None = None
+    openai_fast_model: str = "gpt-4o-mini"
+    openai_pro_model: str = "gpt-4o"
+    embedding_model: str = "text-embedding-3-small"
 
     # ── Pinecone ─────────────────────────────────────────────────────────
     pinecone_api_key: str = ""

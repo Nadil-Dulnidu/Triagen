@@ -11,7 +11,7 @@ from server.domains.memory.schemas import MemoryContextBundle
 
 
 class CodebaseContextAgent(BaseAgent[AgentFindingList]):
-    """Codebase Context Agent (Gemini Flash) examining architectural consistency and RAG context."""
+    """Codebase Context Agent (OpenAI) examining architectural consistency and RAG context."""
 
     name: str = "codebase_context"
     system_prompt_filename: str = "codebase_context.md"

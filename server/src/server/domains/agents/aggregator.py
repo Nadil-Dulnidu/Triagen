@@ -16,7 +16,7 @@ from server.domains.github.schemas import PRDiffContext
 
 
 class AggregatorAgent(BaseAgent[AggregatorOutput]):
-    """Aggregator Agent (Gemini Pro) that synthesizes and prioritizes findings."""
+    """Aggregator Agent (OpenAI Pro) that synthesizes and prioritizes findings."""
 
     name: str = "aggregator"
     system_prompt_filename: str = "aggregator.md"
@@ -24,8 +24,8 @@ class AggregatorAgent(BaseAgent[AggregatorOutput]):
 
     def __init__(self, model_name: str | None = None, settings: Settings | None = None) -> None:
         settings = settings or get_settings()
-        # Aggregator uses Gemini Pro by default for complex reasoning and synthesis
-        pro_model = model_name or settings.gemini_pro_model
+        # Aggregator uses OpenAI reasoning/pro model by default for complex synthesis
+        pro_model = model_name or settings.openai_pro_model
         super().__init__(model_name=pro_model, settings=settings)
 
     def build_user_prompt(

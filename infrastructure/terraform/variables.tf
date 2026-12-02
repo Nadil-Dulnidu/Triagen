@@ -67,6 +67,12 @@ variable "pinecone_api_key" {
   sensitive   = true
 }
 
+variable "openai_api_key" {
+  description = "OpenAI API Key"
+  type        = string
+  sensitive   = true
+}
+
 variable "db_tier" {
   description = "Cloud SQL machine tier (e.g. db-custom-2-7680 or db-f1-micro)"
   type        = string

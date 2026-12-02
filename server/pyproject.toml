@@ -33,9 +33,8 @@ dependencies = [
     # Logging
     "structlog>=25.1.0",
 
-    # Google Cloud / Vertex AI / Agent Development Kit (ADK)
-    "google-genai>=1.0.0",
-    "google-auth>=2.30.0",
+    # OpenAI LLM & Embeddings
+    "openai>=1.60.0",
 
     # Vector Database
     "pinecone>=5.0.0",

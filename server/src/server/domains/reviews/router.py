@@ -300,7 +300,7 @@ async def seed_demo_data(
         run1 = ReviewAgentRun(
             review_id=rev1.id,
             agent_name="triage",
-            model_used="gemini-2.5-flash",
+            model_used="gpt-4o-mini",
             status="completed",
             duration_ms=350,
             input_tokens=450,
@@ -309,7 +309,7 @@ async def seed_demo_data(
         run2 = ReviewAgentRun(
             review_id=rev1.id,
             agent_name="security",
-            model_used="gemini-2.5-flash",
+            model_used="gpt-4o-mini",
             status="completed",
             duration_ms=1100,
             input_tokens=1200,
@@ -318,7 +318,7 @@ async def seed_demo_data(
         run3 = ReviewAgentRun(
             review_id=rev1.id,
             agent_name="aggregator",
-            model_used="gemini-2.5-pro",
+            model_used="gpt-4o",
             status="completed",
             duration_ms=650,
             input_tokens=2100,

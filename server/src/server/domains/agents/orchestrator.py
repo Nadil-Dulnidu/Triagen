@@ -178,7 +178,7 @@ class ReviewOrchestrator:
             telemetries.append(
                 AgentTelemetry(
                     agent_name=agent_name,
-                    model_used=self.settings.gemini_flash_model,
+                    model_used=self.settings.openai_fast_model,
                     status="completed",
                     duration_ms=exec_res.duration_ms,
                     input_tokens=exec_res.input_tokens,

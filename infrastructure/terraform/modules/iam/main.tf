@@ -23,7 +23,6 @@ resource "google_service_account" "github_cd_sa" {
 locals {
   backend_roles = [
     "roles/secretmanager.secretAccessor",
-    "roles/aiplatform.user",
     "roles/cloudsql.client",
     "roles/logging.logWriter",
   ]

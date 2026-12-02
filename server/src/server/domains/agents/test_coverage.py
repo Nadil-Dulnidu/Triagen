@@ -10,7 +10,7 @@ from server.domains.github.schemas import PRDiffContext
 
 
 class TestCoverageAgent(BaseAgent[AgentFindingList]):
-    """Test Coverage Agent (Gemini Flash) auditing test additions, mocks, and edge cases."""
+    """Test Coverage Agent (OpenAI) auditing test additions, mocks, and edge cases."""
 
     __test__ = False
     name: str = "test_coverage"

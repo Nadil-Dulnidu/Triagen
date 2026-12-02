@@ -5,6 +5,7 @@ locals {
     "clerk_secret_key"             = var.clerk_secret_key
     "clerk_webhook_signing_secret" = var.clerk_webhook_signing_secret
     "pinecone_api_key"             = var.pinecone_api_key
+    "openai_api_key"               = var.openai_api_key
     "database_url"                 = var.database_url
   }
 
@@ -14,6 +15,7 @@ locals {
     "clerk_secret_key",
     "clerk_webhook_signing_secret",
     "pinecone_api_key",
+    "openai_api_key",
     "database_url",
   ])
 }

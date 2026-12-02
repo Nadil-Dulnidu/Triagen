@@ -49,6 +49,13 @@ variable "pinecone_api_key" {
   sensitive   = true
 }
 
+variable "openai_api_key" {
+  description = "OpenAI API Key"
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
 variable "database_url" {
   description = "Database connection string"
   type        = string

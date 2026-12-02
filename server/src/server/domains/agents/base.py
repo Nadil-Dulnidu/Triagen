@@ -9,7 +9,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from server.config import Settings, get_settings
-from server.domains.agents.runner import AgentExecutionResult, run_gemini_agent
+from server.domains.agents.runner import AgentExecutionResult, run_openai_agent
 from server.domains.github.schemas import PRDiffContext
 from server.infrastructure import get_logger
 
@@ -76,7 +76,7 @@ class BaseAgent[T: BaseModel](ABC):
 
     def __init__(self, model_name: str | None = None, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
-        self.model_name = model_name or self.settings.gemini_flash_model
+        self.model_name = model_name or self.settings.openai_fast_model
         self._system_prompt: str | None = None
 
     def get_system_prompt(self) -> str:
@@ -109,7 +109,7 @@ class BaseAgent[T: BaseModel](ABC):
             pr_number=context.pr_number,
         )
 
-        exec_result = await run_gemini_agent(
+        exec_result = await run_openai_agent(
             model_name=self.model_name,
             system_instruction=system_instruction,
             user_prompt=user_prompt,

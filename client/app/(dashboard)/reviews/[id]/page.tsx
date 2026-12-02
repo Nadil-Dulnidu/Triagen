@@ -310,7 +310,7 @@ export default function ReviewDetailPage({
               Detailed Findings ({filteredFindings.length})
             </h2>
             <p className="text-xs text-muted-foreground">
-              Synthesized by Gemini Pro from Multi-Agent Review inspections.
+              Synthesized by OpenAI GPT-4o from Multi-Agent Review inspections.
             </p>
           </div>
 

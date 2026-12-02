@@ -199,7 +199,7 @@ export default function LandingPage() {
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2Icon className="h-4 w-4 text-violet-400" />
-              <span>Gemini 2.5 Multi-Agent Engine</span>
+              <span>OpenAI Multi-Agent Engine</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2Icon className="h-4 w-4 text-indigo-400" />
@@ -237,11 +237,11 @@ export default function LandingPage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-sm font-semibold text-muted-foreground">
             <div className="flex items-center gap-2">
               <SparklesIcon className="h-4 w-4 text-violet-400" />
-              <span>Google Gemini 2.5</span>
+              <span>OpenAI GPT-4o</span>
             </div>
             <div className="flex items-center gap-2">
               <CpuIcon className="h-4 w-4 text-indigo-400" />
-              <span>Google ADK</span>
+              <span>Multi-Agent Pipeline</span>
             </div>
             <div className="flex items-center gap-2">
               <DatabaseIcon className="h-4 w-4 text-purple-400" />
@@ -561,7 +561,7 @@ export default function LandingPage() {
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
                 <span className="text-xs font-medium text-emerald-400">
-                  All Systems Operational • Gemini 2.5 Active
+                  All Systems Operational • OpenAI Agents Active
                 </span>
               </div>
             </div>
@@ -673,7 +673,7 @@ export default function LandingPage() {
           <div className="mt-12 border-t border-border/40 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
             <p>© {new Date().getFullYear()} Triagen Inc. All rights reserved.</p>
             <p className="flex items-center gap-1.5">
-              <span>Engineered with Google ADK &amp; Pinecone</span>
+              <span>Engineered with OpenAI &amp; Pinecone</span>
             </p>
           </div>
         </div>

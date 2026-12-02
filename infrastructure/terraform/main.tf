@@ -19,7 +19,6 @@ locals {
     "run.googleapis.com",
     "artifactregistry.googleapis.com",
     "iam.googleapis.com",
-    "aiplatform.googleapis.com",
   ]
 }
 
@@ -97,6 +96,7 @@ module "secret_manager" {
   clerk_secret_key             = var.clerk_secret_key
   clerk_webhook_signing_secret = var.clerk_webhook_signing_secret
   pinecone_api_key             = var.pinecone_api_key
+  openai_api_key               = var.openai_api_key
   database_url                 = module.cloud_sql.database_url
 
   depends_on = [google_project_service.services]

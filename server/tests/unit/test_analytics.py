@@ -30,7 +30,7 @@ async def test_analytics_service_overview_calculation() -> None:
         return_value=[
             {
                 "agent_name": "security",
-                "model_used": "gemini-2.5-flash",
+                "model_used": "gpt-4o-mini",
                 "total_runs": 50,
                 "avg_latency_ms": 1100,
                 "total_tokens": 150000,

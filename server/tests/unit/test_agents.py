@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
+
+from server.config import Settings
 from server.domains.agents.aggregator import AggregatorAgent
 from server.domains.agents.base import RawFinding, TriageOutput
+from server.domains.agents.runner import generate_embeddings, run_openai_agent
 from server.domains.agents.security import SecurityAgent
 from server.domains.agents.style import StyleAgent
 from server.domains.agents.triage import TriageAgent
@@ -163,3 +170,45 @@ def test_aggregator_agent_prompt_and_parse() -> None:
     )
     assert len(parsed.findings) == 1
     assert "critical" in parsed.summary
+
+
+@pytest.mark.asyncio
+async def test_run_openai_agent_and_embeddings() -> None:
+    """Test OpenAI chat completion runner and text-embedding-3-small helper."""
+    settings = Settings(
+        _env_file=None,
+        openai_api_key="sk-test-123",
+    )
+
+    mock_chat_resp = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content='{"findings": []}'))],
+        usage=SimpleNamespace(prompt_tokens=120, completion_tokens=30),
+    )
+    mock_emb_resp = SimpleNamespace(
+        data=[
+            SimpleNamespace(index=1, embedding=[0.3, 0.4]),
+            SimpleNamespace(index=0, embedding=[0.1, 0.2]),
+        ]
+    )
+
+    mock_client = MagicMock()
+    mock_client.chat.completions.create = AsyncMock(return_value=mock_chat_resp)
+    mock_client.embeddings.create = AsyncMock(return_value=mock_emb_resp)
+
+    with patch("server.domains.agents.runner.get_openai_client", return_value=mock_client):
+        result = await run_openai_agent(
+            model_name="gpt-4o-mini",
+            system_instruction="Return JSON",
+            user_prompt="Inspect code",
+            settings=settings,
+        )
+        assert result.parsed_json == {"findings": []}
+        assert result.input_tokens == 120
+        assert result.output_tokens == 30
+
+        vectors = await generate_embeddings(["chunk a", "chunk b"], settings=settings)
+        assert vectors == [[0.1, 0.2], [0.3, 0.4]]
+        mock_client.embeddings.create.assert_awaited_once_with(
+            model="text-embedding-3-small",
+            input=["chunk a", "chunk b"],
+        )

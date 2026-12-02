@@ -1,4 +1,23 @@
 services:
+  # ── PostgreSQL 16 ──────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: pullsense-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pullsense
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pullsense"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   # ── Redis 7 ────────────────────────────────────────────────────────
   redis:
     image: redis:7-alpine
@@ -25,15 +44,18 @@ services:
       APP_ENV: development
       APP_DEBUG: "true"
       APP_LOG_LEVEL: DEBUG
-      DATABASE_URL: postgresql+asyncpg://postgres:sql2025%23zinD@localhost:5432/pullsense
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/pullsense
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/2
     env_file:
-      - ./server/.env
+      - path: ./server/.env
+        required: false
     volumes:
       - ./server/src:/app/src
     depends_on:
+      postgres:
+        condition: service_healthy
       redis:
         condition: service_healthy
 
@@ -47,15 +69,18 @@ services:
     environment:
       APP_ENV: development
       APP_LOG_LEVEL: DEBUG
-      DATABASE_URL: postgresql+asyncpg://postgres:sql2025%23zinD@localhost:5432/pullsense
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/pullsense
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/2
     env_file:
-      - ./server/.env
+      - path: ./server/.env
+        required: false
     volumes:
       - ./server/src:/app/src
     depends_on:
+      postgres:
+        condition: service_healthy
       redis:
         condition: service_healthy
 
@@ -72,8 +97,12 @@ services:
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:8000
     env_file:
-      - ./client/.env.local
+      - path: ./client/.env.local
+        required: false
     volumes:
       - ./client:/app
       - /app/node_modules
       - /app/.next
+
+volumes:
+  postgres_data:

@@ -76,10 +76,11 @@ jobs:
 
       - name: Run tests
         env:
-          DATABASE_URL: postgresql+asyncpg://postgres:sql2025#zinD@localhost:5432/pullsense_test
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/pullsense
           REDIS_URL: redis://localhost:6379/0
           CELERY_BROKER_URL: redis://localhost:6379/1
           CELERY_RESULT_BACKEND: redis://localhost:6379/2
+          OPENAI_API_KEY: sk-test-mock
           APP_ENV: test
         run: uv run pytest --cov=server --cov-report=xml -v
         continue-on-error: true  # Tests will be added incrementally

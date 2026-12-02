@@ -40,7 +40,7 @@ CircuitBreakerOpenException = CircuitBreakerOpenError
 
 
 class CircuitBreaker:
-    """Circuit Breaker protecting external APIs (GitHub REST, Vertex AI, Pinecone)."""
+    """Circuit Breaker protecting external APIs (GitHub REST, OpenAI, Pinecone)."""
 
     def __init__(
         self,
